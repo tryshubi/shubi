@@ -1,0 +1,58 @@
+shubi: AI visibility and technical SEO audit
+Copyright (C) 2026 Shubi (https://tryshubi.com)
+Original source: https://github.com/tryshubi/shubi
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, version 3 (see LICENSE), with the additional
+terms below.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details.
+
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE GNU AGPL VERSION 3
+
+The following terms are added under section 7(b), 7(c) and 7(e) of the
+GNU Affero General Public License version 3. They apply to this program
+and to every work based on it, including modified versions, and to every
+work that conveys it or makes it available to users over a network.
+
+1. Author attribution (section 7(b)). You must preserve the following
+   author attributions, unmodified except for the version number:
+
+   a. In the terminal: the line "by Shubi · github.com/tryshubi/shubi"
+      shown under the shubi banner, and the line naming Shubi and
+      https://github.com/tryshubi/shubi at the end of the help text.
+
+   b. In every generated HTML report: the visible footer line beginning
+      "Made with shubi", with its links to https://github.com/tryshubi/shubi
+      and https://tryshubi.com, and the <meta name="generator"> tag naming
+      shubi and Shubi.
+
+   c. In every generated summary.json: the "generator" object naming
+      shubi, Shubi and https://github.com/tryshubi/shubi.
+
+   d. This NOTICE file, and the copyright lines at the top of each
+      source file.
+
+   A modified version may add its own name and credits next to these
+   attributions, and must state that it was modified from shubi by Shubi
+   (for example "Based on shubi by Shubi"), but it may not remove, hide or
+   reword them.
+
+2. No misrepresentation of origin (section 7(c)). A modified version must
+   be marked as changed from the original, and you may not represent it,
+   in its interface, documentation, marketing or sales, as the original
+   shubi or as a work created independently of Shubi.
+
+3. Names and trademarks (section 7(e)). This license does not grant any
+   right to use the name "Shubi", the name "shubi" for a product or
+   service, the shubi banner or logo, or the tryshubi.com name, except as
+   needed to give the attributions required above. See TRADEMARKS.md.
+
+If you received this program with any of these terms removed, the terms
+above still apply. Commercial licenses without the AGPL obligations are
+available from Shubi: https://tryshubi.com

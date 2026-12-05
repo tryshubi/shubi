@@ -1,0 +1,56 @@
+{
+  "name": "shubi",
+  "version": "0.1.0",
+  "description": "AI visibility and technical SEO audit for any website, from the command line. Crawls the whole site, checks whether AI assistants and search engines can read, understand and cite it, and writes a report with the affected URLs.",
+  "keywords": [
+    "seo",
+    "aeo",
+    "geo",
+    "ai-visibility",
+    "ai-search",
+    "site-audit",
+    "crawler",
+    "llms-txt",
+    "technical-seo",
+    "cli"
+  ],
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "shubi": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARKS.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "dev": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "parse5": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tryshubi/shubi.git"
+  },
+  "homepage": "https://github.com/tryshubi/shubi#readme",
+  "bugs": {
+    "url": "https://github.com/tryshubi/shubi/issues"
+  },
+  "author": "Shubi (https://tryshubi.com)"
+}

@@ -1,0 +1,53 @@
+# shubi guard: fail the build when AI assistants lose access to the site.
+#
+# Copy to .github/workflows/shubi-guard.yml in the site's repository.
+# 1. Set the repository variable SITE_URL (Settings > Secrets and variables > Actions > Variables),
+#    for example https://www.example.com
+# 2. Create the baseline once, from a good state, and commit it:
+#      npx shubi guard https://www.example.com --save-baseline .shubi/guard-baseline.json
+# 3. After an intended change (a page removed, a new canonical), save and commit a new baseline.
+#
+# Runs every day, after each successful deployment (Vercel, Netlify, Cloudflare Pages and most hosts
+# report deployments to GitHub), and on demand. A failed run lists each regression, old -> new.
+name: shubi guard
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    # On deploy: only once the production deployment succeeded.
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check AI crawler access, indexing and key pages
+        run: |
+          npx --yes shubi@latest guard "${{ vars.SITE_URL }}" \
+            --baseline .shubi/guard-baseline.json \
+            --json > guard.json || status=$?
+          # Human-readable summary in the job log and on the run page.
+          node -e '
+            const r = require("./guard.json");
+            const lines = r.checks.filter(c => c.status !== "PASS" && c.status !== "INFO").map(c => `${c.status} ${c.check}: ${c.detail}`);
+            for (const c of (r.changes || []).filter(c => c.kind === "regression")) lines.push(`REGRESSION ${c.what}: ${c.before} -> ${c.after}`);
+            const text = (r.ok ? "PASS" : "FAIL") + "\n" + lines.join("\n");
+            console.log(text);
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, "## shubi guard\n```\n" + text + "\n```\n");
+          '
+          exit ${status:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shubi-guard
+          path: guard.json
