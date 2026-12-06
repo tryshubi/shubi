@@ -296,7 +296,10 @@ export function banner(version: string, style: Style = styleFor(process.stdout),
   };
   const tagline = `${style.bold('AI visibility & technical SEO audit')}  ${style.gray(`v${version}`)}`;
   const credit = style.gray('by Shubi · github.com/tryshubi/shubi · AGPL-3.0');
-  return ['', ...rows.map((r) => `  ${paint(r)}`), '', `  ${tagline}`, `  ${credit}`, ''].join('\n');
+  // Clickable in terminals that support OSC 8 links; plain text elsewhere.
+  const site = style.depth ? `\x1b]8;;https://tryshubi.com\x07${style.bold(style.cyan('tryshubi.com'))}\x1b]8;;\x07` : 'tryshubi.com';
+  const cta = `${style.cyan('→')} Want a team to fix it and track your brand in AI answers? ${site}`;
+  return ['', ...rows.map((r) => `  ${paint(r)}`), '', `  ${tagline}`, `  ${credit}`, '', `  ${cta}`, ''].join('\n');
 }
 
 // ---------------------------------------------------------------------------
