@@ -296,19 +296,11 @@ export function banner(version: string, style: Style = styleFor(process.stdout),
   };
   const tagline = `${style.bold('AI visibility & technical SEO audit')}  ${style.gray(`v${version}`)}`;
   const credit = style.gray('by Shubi · github.com/tryshubi/shubi · AGPL-3.0');
-  // The agency's site sits in the hero, beside the letters: a filled badge, clickable in terminals
-  // that support OSC 8 links. Without colour it is framed in brackets so it still stands out.
+  // The agency's site sits centred under the letters, clickable in terminals that support OSC 8 links.
   const link = (text: string): string => (style.depth ? `\x1b]8;;https://tryshubi.com\x07${text}\x1b]8;;\x07` : text);
-  const badge = style.depth
-    ? link(`\x1b[1;48;5;30;38;5;231m  tryshubi.com  \x1b[0m`)
-    : '[ tryshubi.com ]';
-  const side = ['', badge, style.bold('AI visibility agency'), style.gray('Get your brand into AI answers'), ''];
-  const bar = style.gray(unicode ? '│' : '|');
-  const columns = process.stdout.columns ?? 80;
-  const logo = rows.map((r) => `  ${paint(r)}`);
-  const hero = columns >= width + 2 + 38
-    ? logo.map((line, i) => `${line}   ${bar}  ${side[i]}`)
-    : [...logo, '', `  ${badge}  ${style.bold('AI visibility agency')}`];
+  const siteText = 'tryshubi.com';
+  const siteLine = `${' '.repeat(2 + Math.max(0, Math.floor((width - siteText.length) / 2)))}${link(style.accent(siteText))}`;
+  const hero = [...rows.map((r) => `  ${paint(r)}`), siteLine];
   const cta = `${style.cyan('→')} Want a team to fix it and track your brand in AI answers? ${link(style.bold(style.cyan('tryshubi.com')))}`;
   return ['', ...hero, '', `  ${tagline}`, `  ${credit}`, '', `  ${cta}`, ''].join('\n');
 }
