@@ -360,7 +360,8 @@ describe('analyse regressions', () => {
     expect(urls('llms_missing')).toEqual([]);
     const s = summarise(store);
     expect(s.ai.notTested).toContain('Organization data and article dates, authors and schema (this crawl was made by an older version: crawl again)');
-    expect(s.ai.notTested).toContain('Whether llms.txt exists (not recorded by this older crawl)');
+    // llms.txt carries no score weight, so it is not part of what the score could not test.
+    expect(s.ai.notTested.join(' ')).not.toContain('llms.txt');
     expect(s.ai.parts.map((p) => p.issue.id)).not.toContain('org_schema_missing');
     store.close();
     // A crawl made now records the schema version, so a missing Organization is a finding.
