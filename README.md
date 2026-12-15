@@ -28,15 +28,17 @@ Built by [Shubi](https://tryshubi.com), an AI visibility agency.
 Needs Node.js 22.13 or newer.
 
 ```
-npx shubi https://example.com
+npx github:tryshubi/shubi https://example.com
 ```
+
+shubi is not on the npm registry yet. Until it is, run it straight from GitHub as above (the first run builds it, which takes a minute).
 
 The report is saved in `./shubi-audits/example.com-<date>/report.html`. Add `--open` to open it when the crawl finishes.
 
 Install it for regular use:
 
 ```
-npm install -g shubi
+npm install -g github:tryshubi/shubi
 shubi https://example.com --for "Client name" --open
 ```
 

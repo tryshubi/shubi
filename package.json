@@ -34,7 +34,8 @@
     "dev": "node src/cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "parse5": "^8.0.0"
